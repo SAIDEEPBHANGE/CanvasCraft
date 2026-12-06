@@ -1,8 +1,8 @@
 # CanvasCraft — Collaborative & Interactive Whiteboard
 
 [CanvasCraft Web Link](https://canvascraftsb.netlify.app/)
-![CanvasCraft Light Desktop](/Versions/V02/V02-CanvasCraft-Light-lg.png)
-![CanvasCraft Dark Desktop](/Versions/V02/V02-CanvasCraft-Dark-lg.png)
+![CanvasCraft Light Desktop](/Versions/V2.4.2-Light.png)
+![CanvasCraft Dark Desktop](/Versions/V2.4.2-Dark.png)
 
 ## Overview
 
