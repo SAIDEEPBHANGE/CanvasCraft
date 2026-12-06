@@ -1,7 +1,6 @@
 import { normalizeHex } from "./colors.js";
 import { STROKE_CONFIG, ZOOM_CONFIG } from "./constants.js";
 import { createId } from "./id.js";
-
 const ELEMENT_TYPES = new Set([
   "rectangle",
   "circle",
@@ -11,10 +10,8 @@ const ELEMENT_TYPES = new Set([
   "text",
   "sticky",
 ]);
-
 const isFiniteNumber = (value) =>
   typeof value === "number" && Number.isFinite(value);
-
 export function readJson(key, fallback, storage = globalThis.localStorage) {
   try {
     const raw = storage?.getItem(key);
@@ -23,7 +20,6 @@ export function readJson(key, fallback, storage = globalThis.localStorage) {
     return fallback;
   }
 }
-
 export function writeJson(key, value, storage = globalThis.localStorage) {
   try {
     storage.setItem(key, JSON.stringify(value));
@@ -32,7 +28,6 @@ export function writeJson(key, value, storage = globalThis.localStorage) {
     return false;
   }
 }
-
 function isValidElement(element) {
   if (!element || typeof element !== "object") return false;
   if (!ELEMENT_TYPES.has(element.type)) return false;
@@ -53,7 +48,6 @@ function isValidElement(element) {
   }
   return true;
 }
-
 export function sanitizeElements(value) {
   if (!Array.isArray(value)) return [];
   const seen = new Set();
@@ -76,7 +70,6 @@ export function sanitizeElements(value) {
   }
   return result;
 }
-
 export function sanitizeViewport(value) {
   const zoom =
     value && isFiniteNumber(value.zoom)
@@ -89,7 +82,6 @@ export function sanitizeViewport(value) {
       : { x: 0, y: 0 };
   return { zoom, panOffset };
 }
-
 export function sanitizePreferences(value) {
   const color = normalizeHex(value?.strokeColor);
   const width = value?.strokeWidth;

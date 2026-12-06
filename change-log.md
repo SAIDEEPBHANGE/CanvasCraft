@@ -2,6 +2,12 @@
 
 This log records notable project changes. Entries are in reverse chronological order.
 
+## Version 2.4.2 — 2026-12-06
+
+### Fixed
+
+- Changing the selected stroke color while using a drawing tool no longer recolors the previously drawn element; selected elements can still be recolored in Select mode.
+
 ## Version 2.4.1 — 2026-10-31
 
 ### Added

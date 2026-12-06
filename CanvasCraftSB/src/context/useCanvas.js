@@ -1,6 +1,5 @@
 import { useContext } from "react";
 import { CanvasContext } from "./canvasContextValue";
-
 export function useCanvas() {
   const context = useContext(CanvasContext);
   if (!context) {

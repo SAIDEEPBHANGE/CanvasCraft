@@ -9,7 +9,6 @@
 ## Requested features (reference: Excalidraw)
 
 Reviewed [excalidraw.com](https://excalidraw.com) and its [export API docs](https://docs.excalidraw.com/docs/@excalidraw/excalidraw/api/utils/export) for behavior worth matching. CanvasCraft should borrow the ideas, not the code or branding.
-
 Theme-aware colors (section A) shipped in v2.2.0; multiple selection (section B) in v2.3.0; the export dialog (section C) in v2.4.0.
 
 ### D. Other Excalidraw ideas worth considering (lower priority)
@@ -78,7 +77,6 @@ Refactor one piece at a time, only after the tests above protect behavior:
 ## Suggested next milestones
 
 **Next:** pick from section D or the code improvements below (for example splitting up `WhiteBoard.jsx`, which is now about 1,000 lines).
-
 For each milestone, record completed items in `change-log.md` and `completePlan.md`, and bump the version in `package.json`.
 
 ## Working principles

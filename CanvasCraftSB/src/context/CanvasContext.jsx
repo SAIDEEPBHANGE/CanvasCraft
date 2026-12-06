@@ -85,17 +85,19 @@ export function CanvasProvider({ children }) {
   };
   const bringForward = () => moveLayer("forward");
   const sendBackward = () => moveLayer("backward");
-
-  // Color changes apply to the whole selection as a single history step
+  // Color changes update the drawing color; recolor elements only in Select mode.
   const changeStrokeColor = (color) => {
     setStrokeColor(color);
+    if (activeTool !== TOOLS.SELECT) return;
     const styled = applyStyle(elements, selectedIds, { strokeColor: color });
     if (styled !== elements) commitElements(styled);
   };
   // Stroke width previews live while dragging the slider and commits once on release
   const previewStrokeWidth = (width) => {
     setStrokeWidth(width);
-    setElements((prev) => applyStyle(prev, selectedIds, { strokeWidth: width }));
+    setElements((prev) =>
+      applyStyle(prev, selectedIds, { strokeWidth: width }),
+    );
   };
   const commitStrokeWidth = () => {
     if (selectedIds.length > 0 && elements !== history[historyStep]) {

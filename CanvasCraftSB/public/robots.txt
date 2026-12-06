@@ -1,4 +1,3 @@
 User-agent: *
 Allow: /
-
 Sitemap: https://canvascraftsb.netlify.app/sitemap.xml
