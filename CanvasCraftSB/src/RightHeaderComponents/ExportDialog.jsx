@@ -13,9 +13,7 @@ import {
   renderSceneToSVG,
   sanitizeExportOptions,
 } from "../utils/exportScene";
-
 const STORAGE_KEY = "exportOptions";
-
 function downloadBlob(blob, filename) {
   const url = URL.createObjectURL(blob);
   const link = document.createElement("a");
@@ -24,7 +22,6 @@ function downloadBlob(blob, filename) {
   link.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
-
 function canvasToBlob(canvas) {
   return new Promise((resolve, reject) => {
     canvas.toBlob(
@@ -33,7 +30,6 @@ function canvasToBlob(canvas) {
     );
   });
 }
-
 function Toggle({ id, label, checked, onChange }) {
   return (
     <label
@@ -51,7 +47,6 @@ function Toggle({ id, label, checked, onChange }) {
     </label>
   );
 }
-
 function ExportDialog({ isOpen, onClose }) {
   const { elements, selectedIds } = useCanvas();
   const { theme } = useTheme();
@@ -62,7 +57,6 @@ function ExportDialog({ isOpen, onClose }) {
     return stored ? options : { ...options, darkMode: theme === "dark" };
   });
   const [status, setStatus] = useState(null);
-
   const exportElements = useMemo(
     () => getExportElements(elements, selectedIds),
     [elements, selectedIds],
@@ -75,7 +69,6 @@ function ExportDialog({ isOpen, onClose }) {
     [exportElements],
   );
   const size = bounds ? getExportSize(bounds, options.scale) : null;
-
   const previewUrl = useMemo(() => {
     if (!isOpen || !bounds) return null;
     const previewScale = getExportSize(bounds, 1).tooLarge ? null : 1;
@@ -88,7 +81,6 @@ function ExportDialog({ isOpen, onClose }) {
     });
     return canvas ? canvas.toDataURL("image/png") : null;
   }, [isOpen, bounds, exportElements, exportTheme, options.background]);
-
   useEffect(() => {
     if (!isOpen) return;
     const previouslyFocused = document.activeElement;
@@ -120,16 +112,13 @@ function ExportDialog({ isOpen, onClose }) {
       previouslyFocused?.focus?.();
     };
   }, [isOpen, onClose]);
-
   if (!isOpen) return null;
-
   const updateOptions = (patch) => {
     const next = { ...options, ...patch };
     setOptions(next);
     setStatus(null);
     writeJson(STORAGE_KEY, next);
   };
-
   const buildCanvas = () =>
     renderSceneToCanvas({
       elements: exportElements,
@@ -137,7 +126,6 @@ function ExportDialog({ isOpen, onClose }) {
       background: options.background,
       scale: options.scale,
     });
-
   const handlePng = async () => {
     try {
       const canvas = buildCanvas();
@@ -148,7 +136,6 @@ function ExportDialog({ isOpen, onClose }) {
       setStatus({ type: "error", message: "Could not create the PNG." });
     }
   };
-
   const handleSvg = () => {
     const svg = renderSceneToSVG({
       elements: exportElements,
@@ -165,7 +152,6 @@ function ExportDialog({ isOpen, onClose }) {
     );
     setStatus({ type: "success", message: "SVG downloaded." });
   };
-
   const handleCopy = async () => {
     if (!navigator.clipboard?.write || typeof ClipboardItem === "undefined") {
       setStatus({
@@ -189,12 +175,10 @@ function ExportDialog({ isOpen, onClose }) {
       });
     }
   };
-
   const isEmpty = !bounds;
   const blocked = isEmpty || size?.tooLarge;
   const actionClass =
     "flex flex-1 items-center justify-center gap-1.5 rounded-lg px-3 py-2 text-xs font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50";
-
   return (
     <div
       className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 p-4 backdrop-blur-sm"
@@ -224,7 +208,6 @@ function ExportDialog({ isOpen, onClose }) {
             <X className="h-4 w-4" />
           </button>
         </div>
-
         <div className="mt-4 flex h-40 items-center justify-center overflow-hidden rounded-lg border border-slate-200 bg-[repeating-conic-gradient(#e2e8f0_0%_25%,transparent_0%_50%)] bg-size-[16px_16px] dark:border-slate-700 dark:bg-[repeating-conic-gradient(#1e293b_0%_25%,transparent_0%_50%)]">
           {previewUrl ? (
             <img
@@ -240,13 +223,11 @@ function ExportDialog({ isOpen, onClose }) {
             </p>
           )}
         </div>
-
         <p className="mt-2 text-[11px] text-slate-500 dark:text-slate-400">
           {isEmpty
             ? "Nothing to export"
             : `${isSelectionOnly ? "Selection only" : "Whole board"} · ${size.width} × ${size.height} px`}
         </p>
-
         <div className="mt-3 space-y-1">
           <Toggle
             id="export-background"
@@ -285,7 +266,6 @@ function ExportDialog({ isOpen, onClose }) {
             </div>
           </div>
         </div>
-
         {size?.tooLarge && (
           <p
             role="alert"
@@ -295,7 +275,6 @@ function ExportDialog({ isOpen, onClose }) {
             or select fewer elements.
           </p>
         )}
-
         <div className="mt-4 flex gap-2">
           <button
             type="button"
@@ -322,7 +301,6 @@ function ExportDialog({ isOpen, onClose }) {
             <Copy className="h-4 w-4" /> Copy
           </button>
         </div>
-
         <p
           role="status"
           aria-live="polite"
@@ -338,5 +316,4 @@ function ExportDialog({ isOpen, onClose }) {
     </div>
   );
 }
-
 export default ExportDialog;

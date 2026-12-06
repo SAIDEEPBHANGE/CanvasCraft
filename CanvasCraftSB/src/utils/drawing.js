@@ -1,5 +1,4 @@
 import { resolveColor } from "./colors.js";
-
 /**
  * Draws an arrowhead at the tip of a line
  */
@@ -86,7 +85,12 @@ export function renderMemberOutline(ctx, element) {
   ctx.strokeStyle = "#6366f1";
   ctx.lineWidth = 1;
   ctx.setLineDash([3, 3]);
-  ctx.strokeRect(bounds.x - 3, bounds.y - 3, bounds.width + 6, bounds.height + 6);
+  ctx.strokeRect(
+    bounds.x - 3,
+    bounds.y - 3,
+    bounds.width + 6,
+    bounds.height + 6,
+  );
   ctx.restore();
 }
 function drawCardRect(ctx, x, y, width, height, radius = 6) {

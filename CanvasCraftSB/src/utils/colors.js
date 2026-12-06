@@ -1,7 +1,5 @@
 import { CANVAS_BACKGROUND, COLOR_PALETTE } from "./constants.js";
-
 const HEX_PATTERN = /^#([0-9a-f]{3}|[0-9a-f]{6})$/i;
-
 export function normalizeHex(color) {
   if (typeof color !== "string" || !HEX_PATTERN.test(color)) return null;
   const hex = color.toLowerCase();
@@ -10,18 +8,15 @@ export function normalizeHex(color) {
   }
   return hex;
 }
-
 function hexToRgb(hex) {
   const value = parseInt(hex.slice(1), 16);
   return { r: (value >> 16) & 255, g: (value >> 8) & 255, b: value & 255 };
 }
-
 function rgbToHex({ r, g, b }) {
   return `#${[r, g, b]
     .map((v) => Math.round(v).toString(16).padStart(2, "0"))
     .join("")}`;
 }
-
 function rgbToHsl({ r, g, b }) {
   const rn = r / 255;
   const gn = g / 255;
@@ -38,7 +33,6 @@ function rgbToHsl({ r, g, b }) {
   else h = (rn - gn) / d + 4;
   return { h: (h * 60 + 360) % 360, s, l };
 }
-
 function hslToRgb({ h, s, l }) {
   const c = (1 - Math.abs(2 * l - 1)) * s;
   const x = c * (1 - Math.abs(((h / 60) % 2) - 1));
@@ -54,7 +48,6 @@ function hslToRgb({ h, s, l }) {
   const [r, g, b] = sectors[Math.floor(h / 60) % 6];
   return { r: (r + m) * 255, g: (g + m) * 255, b: (b + m) * 255 };
 }
-
 function relativeLuminance(hex) {
   const { r, g, b } = hexToRgb(hex);
   const [rl, gl, bl] = [r, g, b].map((channel) => {
@@ -63,7 +56,6 @@ function relativeLuminance(hex) {
   });
   return 0.2126 * rl + 0.7152 * gl + 0.0722 * bl;
 }
-
 export function getContrastRatio(colorA, colorB) {
   const a = normalizeHex(colorA);
   const b = normalizeHex(colorB);
@@ -73,7 +65,6 @@ export function getContrastRatio(colorA, colorB) {
   );
   return (lighter + 0.05) / (darker + 0.05);
 }
-
 function adjustForBackground(hex, background, minContrast, direction) {
   if (getContrastRatio(hex, background) >= minContrast) return hex;
   const hsl = rgbToHsl(hexToRgb(hex));
@@ -90,7 +81,6 @@ function adjustForBackground(hex, background, minContrast, direction) {
   }
   return candidate;
 }
-
 /**
  * Returns the color to display for a stored (light-mode) color in the given theme.
  * Palette colors use their hand-picked variants; other colors are adjusted only
@@ -99,12 +89,10 @@ function adjustForBackground(hex, background, minContrast, direction) {
 export function resolveColor(color, theme = "light", minContrast = 3) {
   const hex = normalizeHex(color);
   if (!hex) return color;
-
   const entry = COLOR_PALETTE.find(
     (item) => item.light === hex || item.aliases.includes(hex),
   );
   if (entry) return theme === "dark" ? entry.dark : entry.light;
-
   return theme === "dark"
     ? adjustForBackground(hex, CANVAS_BACKGROUND.dark, minContrast, "lighten")
     : adjustForBackground(hex, CANVAS_BACKGROUND.light, minContrast, "darken");

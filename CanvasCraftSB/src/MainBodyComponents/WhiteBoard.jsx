@@ -23,9 +23,7 @@ import {
   toggleId,
 } from "../utils/selection";
 import { Check, X } from "lucide-react";
-
 const ERASER_CURSOR = `url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7" fill="none" stroke="%2364748b" stroke-width="1.5"/></svg>') 10 10, crosshair`;
-
 function getToolCursor(tool, actionState) {
   if (actionState === "panning") return "grabbing";
   if (actionState === "moving") return "move";
@@ -50,7 +48,6 @@ function getToolCursor(tool, actionState) {
       return "default";
   }
 }
-
 function WhiteBoard() {
   const {
     activeTool,
@@ -158,7 +155,11 @@ function WhiteBoard() {
       renderElement(ctx, currentElement, theme);
     }
     // 3. Draw selection box & resize/rotation handles
-    if (selectedIds.length > 0 && activeTool === TOOLS.SELECT && !editingElement) {
+    if (
+      selectedIds.length > 0 &&
+      activeTool === TOOLS.SELECT &&
+      !editingElement
+    ) {
       if (selectedIds.length === 1) {
         const selected = elements.find((el) => el.id === selectedIds[0]);
         if (selected) renderSelectionBox(ctx, selected);
@@ -467,7 +468,11 @@ function WhiteBoard() {
       if (pointersRef.current.size >= 2) {
         // A second finger turns the gesture into pinch/pan and cancels any drawing or drag.
         const [a, b] = [...pointersRef.current.values()];
-        if (actionState === "moving" || actionState === "rotating" || actionState === "resizing") {
+        if (
+          actionState === "moving" ||
+          actionState === "rotating" ||
+          actionState === "resizing"
+        ) {
           setElements(history[historyStep]);
         }
         setMarquee(null);
@@ -612,7 +617,6 @@ function WhiteBoard() {
   const handlePointerMove = (e) => {
     const canvas = canvasRef.current;
     if (!canvas) return;
-
     if (e.pointerType === "touch" && pointersRef.current.has(e.pointerId)) {
       pointersRef.current.set(e.pointerId, e);
       if (pointersRef.current.size >= 2) {
@@ -635,11 +639,13 @@ function WhiteBoard() {
         return;
       }
     }
-
     const coords = getCanvasCoordinates(e, canvas, zoom, panOffset);
-
     // Hover cursor feedback in SELECT mode (Works for ALL elements including PENCIL)
-    if (actionState === "none" && activeTool === TOOLS.SELECT && activeSelection) {
+    if (
+      actionState === "none" &&
+      activeTool === TOOLS.SELECT &&
+      activeSelection
+    ) {
       const selected = activeSelection;
       const handle = getClickedResizeHandle(coords, selected);
       if (handle) {
@@ -653,7 +659,6 @@ function WhiteBoard() {
       }
       setCanvasCursor(getToolCursor(activeTool, actionState));
     }
-
     // Panning
     if (actionState === "panning") {
       setPanOffset({
@@ -662,7 +667,6 @@ function WhiteBoard() {
       });
       return;
     }
-
     // Marquee selection
     if (actionState === "marquee" && marquee) {
       const nextMarquee = { ...marquee, x2: coords.x, y2: coords.y };
@@ -671,7 +675,6 @@ function WhiteBoard() {
       setSelectedIds([...new Set([...marqueeBaseRef.current, ...inside])]);
       return;
     }
-
     // Group resize / rotate (computed from the snapshot taken on pointer down)
     if (isGroup && groupDragRef.current && actionState === "resizing") {
       const orig = initialElementRef.current;
@@ -694,45 +697,36 @@ function WhiteBoard() {
       setElements(rotateElements(snapshot, selectedIds, center, delta));
       return;
     }
-
     // Resizing (Supports both geometric shapes and freehand pencil points)
     if (actionState === "resizing" && selectedId && initialElementRef.current) {
       const orig = initialElementRef.current;
       const angle = orig.angle || 0;
-
       // Project delta in unrotated local space
       const rad = -angle;
       const rawDx = coords.x - dragStartRef.current.x;
       const rawDy = coords.y - dragStartRef.current.y;
       const dx = rawDx * Math.cos(rad) - rawDy * Math.sin(rad);
       const dy = rawDx * Math.sin(rad) + rawDy * Math.cos(rad);
-
       const origBounds = getElementBounds(orig);
-
       let minX = origBounds.x;
       let maxX = origBounds.x + origBounds.width;
       let minY = origBounds.y;
       let maxY = origBounds.y + origBounds.height;
-
       if (resizeHandle.includes("e")) maxX += dx;
       if (resizeHandle.includes("s")) maxY += dy;
       if (resizeHandle.includes("w")) minX += dx;
       if (resizeHandle.includes("n")) minY += dy;
-
       const newWidth = maxX - minX;
       const newHeight = maxY - minY;
-
       if (newWidth >= 20 && newHeight >= 20) {
         if (orig.type === TOOLS.PENCIL) {
           // Proportionally scale every point in the freehand path
           const scaleX = newWidth / Math.max(origBounds.width, 1);
           const scaleY = newHeight / Math.max(origBounds.height, 1);
-
           const scaledPoints = orig.points.map((pt) => ({
             x: minX + (pt.x - origBounds.x) * scaleX,
             y: minY + (pt.y - origBounds.y) * scaleY,
           }));
-
           setElements((prev) =>
             prev.map((el) =>
               el.id === selectedId
@@ -762,22 +756,18 @@ function WhiteBoard() {
       }
       return;
     }
-
     // Rotating
     if (actionState === "rotating" && selectedId) {
       const selected = elements.find((el) => el.id === selectedId);
       if (!selected) return;
-
       const bounds = getElementBounds(selected);
       const rad =
         Math.atan2(coords.y - bounds.cy, coords.x - bounds.cx) + Math.PI / 2;
-
       setElements((prev) =>
         prev.map((el) => (el.id === selectedId ? { ...el, angle: rad } : el)),
       );
       return;
     }
-
     // Moving (one or many selected elements)
     if (actionState === "moving" && selectedIds.length > 0) {
       const dx = coords.x - dragStartRef.current.x;
@@ -786,7 +776,6 @@ function WhiteBoard() {
       setElements((prev) => moveElements(prev, selectedIds, dx, dy));
       return;
     }
-
     // Drawing
     if (actionState === "drawing" && currentElement) {
       if (activeTool === TOOLS.PENCIL) {

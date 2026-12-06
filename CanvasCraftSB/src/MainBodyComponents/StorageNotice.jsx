@@ -1,9 +1,7 @@
 import { useCanvas } from "../context/useCanvas";
-
 export default function StorageNotice() {
   const { storageError, dismissStorageError } = useCanvas();
   if (!storageError) return null;
-
   return (
     <div
       role="status"

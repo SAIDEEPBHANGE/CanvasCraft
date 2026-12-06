@@ -10,7 +10,6 @@ import {
   renderSceneToSVG,
   sanitizeExportOptions,
 } from "./exportScene.js";
-
 const rect = {
   id: "r",
   type: "rectangle",
@@ -23,23 +22,22 @@ const rect = {
   angle: 0,
   text: "Hi <b>",
 };
-
 test("bounds add padding and half the stroke width", () => {
   const b = getExportBounds([rect], 10);
   assert.deepEqual(b, { x: -2, y: 8, width: 124, height: 74 });
 });
-
 test("bounds are null for an empty board", () => {
   assert.equal(getExportBounds([]), null);
 });
-
 test("export uses the selection when present", () => {
   const other = { ...rect, id: "o" };
   assert.deepEqual(getExportElements([rect, other], ["o"]), [other]);
   assert.deepEqual(getExportElements([rect, other], []), [rect, other]);
-  assert.deepEqual(getExportElements([rect, other], ["missing"]), [rect, other]);
+  assert.deepEqual(getExportElements([rect, other], ["missing"]), [
+    rect,
+    other,
+  ]);
 });
-
 test("size scales and flags oversized output", () => {
   const ok = getExportSize({ width: 100, height: 50 }, 2);
   assert.deepEqual(ok, { width: 200, height: 100, tooLarge: false });
@@ -48,12 +46,10 @@ test("size scales and flags oversized output", () => {
   const many = getExportSize({ width: 6000, height: 6000 }, 1);
   assert.equal(many.tooLarge, true);
 });
-
 test("filename is timestamped with the extension", () => {
   const name = buildExportFilename("svg", "board", new Date(2026, 0, 5, 9, 7));
   assert.equal(name, "board_2026-01-05_09-07.svg");
 });
-
 test("options fall back to defaults when invalid", () => {
   assert.deepEqual(sanitizeExportOptions(null), {
     background: true,
@@ -65,7 +61,6 @@ test("options fall back to defaults when invalid", () => {
     { background: false, darkMode: true, scale: 2 },
   );
 });
-
 test("SVG covers every element type and escapes text", () => {
   const elements = [
     rect,
@@ -92,7 +87,6 @@ test("SVG covers every element type and escapes text", () => {
   assert.ok(svg.includes("Hi &lt;b&gt;"));
   assert.ok(!svg.includes("<b>"));
 });
-
 test("SVG respects background and dark-mode colors", () => {
   const light = renderSceneToSVG({ elements: [rect], background: true });
   const dark = renderSceneToSVG({
@@ -107,13 +101,15 @@ test("SVG respects background and dark-mode colors", () => {
   assert.ok(!none.includes("#fdfdfd"));
   assert.equal(renderSceneToSVG({ elements: [] }), null);
 });
-
 test("canvas render uses the scaled content size", () => {
   const calls = [];
   const ctx = new Proxy(
     {},
     {
-      get: (_, key) => (...args) => calls.push([key, ...args]),
+      get:
+        (_, key) =>
+        (...args) =>
+          calls.push([key, ...args]),
       set: () => true,
     },
   );
@@ -129,7 +125,6 @@ test("canvas render uses the scaled content size", () => {
   assert.equal(canvas.height, 148);
   assert.ok(calls.some(([name]) => name === "fillRect"));
 });
-
 test("canvas render refuses oversized or empty scenes", () => {
   assert.equal(renderSceneToCanvas({ elements: [] }), null);
   const huge = { ...rect, x2: 20000 };

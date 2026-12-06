@@ -47,28 +47,26 @@ npm run lint
 npm run build
 ```
 
-Pull requests run the same test, lint, and build checks in GitHub Actions. The app version lives only in `CanvasCraftSB/package.json`; see [change-log.md](./change-log.md) for release history.
-
----
+## Pull requests run the same test, lint, and build checks in GitHub Actions. The app version lives only in `CanvasCraftSB/package.json`; see [change-log.md](./change-log.md) for release history.
 
 ## Keyboard Shortcuts
 
-| Shortcut                                                 | Action                 |
-| :------------------------------------------------------- | :--------------------- |
-| <kbd>V</kbd> or <kbd>1</kbd>                             | Selection Tool         |
-| <kbd>H</kbd>                                             | Pan (Hand) Tool        |
-| <kbd>R</kbd> or <kbd>2</kbd>                             | Rectangle Tool         |
-| <kbd>C</kbd> or <kbd>3</kbd>                             | Circle Tool            |
-| <kbd>A</kbd> or <kbd>4</kbd>                             | Arrow Tool             |
-| <kbd>L</kbd> or <kbd>5</kbd>                             | Line Tool              |
-| <kbd>P</kbd> or <kbd>6</kbd>                             | Pencil (Freehand) Tool |
-| <kbd>T</kbd> or <kbd>7</kbd>                             | Text Tool              |
-| <kbd>S</kbd> or <kbd>8</kbd>                             | Sticky Note Tool       |
-| <kbd>E</kbd> or <kbd>9</kbd>                             | Eraser Tool            |
-| <kbd>Delete</kbd> / <kbd>Backspace</kbd>                 | Delete Selected Shapes |
+| Shortcut                                                 | Action                    |
+| :------------------------------------------------------- | :------------------------ |
+| <kbd>V</kbd> or <kbd>1</kbd>                             | Selection Tool            |
+| <kbd>H</kbd>                                             | Pan (Hand) Tool           |
+| <kbd>R</kbd> or <kbd>2</kbd>                             | Rectangle Tool            |
+| <kbd>C</kbd> or <kbd>3</kbd>                             | Circle Tool               |
+| <kbd>A</kbd> or <kbd>4</kbd>                             | Arrow Tool                |
+| <kbd>L</kbd> or <kbd>5</kbd>                             | Line Tool                 |
+| <kbd>P</kbd> or <kbd>6</kbd>                             | Pencil (Freehand) Tool    |
+| <kbd>T</kbd> or <kbd>7</kbd>                             | Text Tool                 |
+| <kbd>S</kbd> or <kbd>8</kbd>                             | Sticky Note Tool          |
+| <kbd>E</kbd> or <kbd>9</kbd>                             | Eraser Tool               |
+| <kbd>Delete</kbd> / <kbd>Backspace</kbd>                 | Delete Selected Shapes    |
 | <kbd>Shift</kbd> + Click                                 | Add/Remove from Selection |
-| Drag on empty space (Select tool)                        | Marquee Select         |
-| <kbd>Ctrl</kbd> + <kbd>A</kbd>                           | Select All             |
-| <kbd>Ctrl</kbd> + <kbd>Z</kbd>                           | Undo                   |
-| <kbd>Ctrl</kbd> + <kbd>Y</kbd> / <kbd>Ctrl+Shift+Z</kbd> | Redo                   |
-| <kbd>Mouse Wheel</kbd> / <kbd>Pinch</kbd>                | Cursor-Centered Zoom   |
+| Drag on empty space (Select tool)                        | Marquee Select            |
+| <kbd>Ctrl</kbd> + <kbd>A</kbd>                           | Select All                |
+| <kbd>Ctrl</kbd> + <kbd>Z</kbd>                           | Undo                      |
+| <kbd>Ctrl</kbd> + <kbd>Y</kbd> / <kbd>Ctrl+Shift+Z</kbd> | Redo                      |
+| <kbd>Mouse Wheel</kbd> / <kbd>Pinch</kbd>                | Cursor-Centered Zoom      |

@@ -8,7 +8,6 @@ const readStoredTheme = () => {
     return null;
   }
 };
-
 const getInitialTheme = () => {
   const saved = readStoredTheme();
   if (saved) return saved;
@@ -17,7 +16,6 @@ const getInitialTheme = () => {
     window.matchMedia("(prefers-color-scheme: dark)").matches;
   return prefersDark ? "dark" : "light";
 };
-
 export function ThemeProvider({ children }) {
   const [theme, setTheme] = useState(getInitialTheme);
   useEffect(() => {

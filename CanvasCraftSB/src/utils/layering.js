@@ -7,7 +7,6 @@ export function reorderElements(elements, ids, direction) {
   const selected = new Set(ids);
   const result = [...elements];
   let changed = false;
-
   if (direction === "forward") {
     for (let i = result.length - 2; i >= 0; i--) {
       if (selected.has(result[i].id) && !selected.has(result[i + 1].id)) {
@@ -25,7 +24,6 @@ export function reorderElements(elements, ids, direction) {
   }
   return changed ? result : elements;
 }
-
 export function reorderElement(elements, id, direction) {
   return reorderElements(elements, [id], direction);
 }

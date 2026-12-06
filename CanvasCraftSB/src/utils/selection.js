@@ -1,7 +1,5 @@
 import { getElementBounds } from "./drawing.js";
-
 const GROUP_ID = "__group__";
-
 function getCorners(element) {
   const b = getElementBounds(element);
   const angle = element.angle || 0;
@@ -19,7 +17,6 @@ function getCorners(element) {
     y: b.cy + (x - b.cx) * sin + (y - b.cy) * cos,
   }));
 }
-
 function getRotatedBox(element) {
   const corners = getCorners(element);
   const xs = corners.map((c) => c.x);
@@ -31,11 +28,9 @@ function getRotatedBox(element) {
     y2: Math.max(...ys),
   };
 }
-
 export function toggleId(ids, id) {
   return ids.includes(id) ? ids.filter((value) => value !== id) : [...ids, id];
 }
-
 /** Axis-aligned box around all selected elements, including their rotation. */
 export function getSelectionBounds(elements, ids) {
   const selected = new Set(ids);
@@ -48,13 +43,11 @@ export function getSelectionBounds(elements, ids) {
     y2: Math.max(...boxes.map((b) => b.y2)),
   };
 }
-
 /** A rectangle-shaped stand-in so a group can reuse single-element handles. */
 export function getGroupElement(elements, ids) {
   const box = getSelectionBounds(elements, ids);
   return box ? { id: GROUP_ID, type: "rectangle", angle: 0, ...box } : null;
 }
-
 export function getElementsInRect(elements, rect) {
   const minX = Math.min(rect.x1, rect.x2);
   const maxX = Math.max(rect.x1, rect.x2);
@@ -69,7 +62,6 @@ export function getElementsInRect(elements, rect) {
     })
     .map((el) => el.id);
 }
-
 function translateElement(element, dx, dy) {
   if (element.type === "pencil") {
     return {
@@ -85,17 +77,14 @@ function translateElement(element, dx, dy) {
     y2: element.y2 + dy,
   };
 }
-
 function mapSelected(elements, ids, transform) {
   const selected = new Set(ids);
   return elements.map((el) => (selected.has(el.id) ? transform(el) : el));
 }
-
 export function moveElements(elements, ids, dx, dy) {
   if (ids.length === 0 || (dx === 0 && dy === 0)) return elements;
   return mapSelected(elements, ids, (el) => translateElement(el, dx, dy));
 }
-
 /** Scales the selected elements so `from` becomes `to`. */
 export function scaleElements(elements, ids, from, to) {
   const fromWidth = from.x2 - from.x1;
@@ -104,7 +93,6 @@ export function scaleElements(elements, ids, from, to) {
   const sy = fromHeight > 0 ? (to.y2 - to.y1) / fromHeight : 1;
   const mapX = (x) => to.x1 + (x - from.x1) * sx;
   const mapY = (y) => to.y1 + (y - from.y1) * sy;
-
   return mapSelected(elements, ids, (el) => {
     if (el.type === "pencil") {
       return {
@@ -113,17 +101,28 @@ export function scaleElements(elements, ids, from, to) {
       };
     }
     if (!el.angle) {
-      return { ...el, x1: mapX(el.x1), y1: mapY(el.y1), x2: mapX(el.x2), y2: mapY(el.y2) };
+      return {
+        ...el,
+        x1: mapX(el.x1),
+        y1: mapY(el.y1),
+        x2: mapX(el.x2),
+        y2: mapY(el.y2),
+      };
     }
     // Rotated elements keep their angle: move the center and scale the local size.
     const cx = mapX((el.x1 + el.x2) / 2);
     const cy = mapY((el.y1 + el.y2) / 2);
     const halfW = (Math.abs(el.x2 - el.x1) * Math.abs(sx)) / 2;
     const halfH = (Math.abs(el.y2 - el.y1) * Math.abs(sy)) / 2;
-    return { ...el, x1: cx - halfW, y1: cy - halfH, x2: cx + halfW, y2: cy + halfH };
+    return {
+      ...el,
+      x1: cx - halfW,
+      y1: cy - halfH,
+      x2: cx + halfW,
+      y2: cy + halfH,
+    };
   });
 }
-
 /** Rotates the selected elements around `center` by `delta` radians. */
 export function rotateElements(elements, ids, center, delta) {
   if (ids.length === 0 || delta === 0) return elements;
@@ -141,7 +140,6 @@ export function rotateElements(elements, ids, center, delta) {
     return { ...rotated, angle: (el.angle || 0) + delta };
   });
 }
-
 /** Moves a resize handle by (dx, dy); returns the original box if it would get too small. */
 export function resizeBox(box, handle, dx, dy, minSize = 20) {
   const next = { ...box };
@@ -152,7 +150,6 @@ export function resizeBox(box, handle, dx, dy, minSize = 20) {
   if (next.x2 - next.x1 < minSize || next.y2 - next.y1 < minSize) return box;
   return next;
 }
-
 /** Applies color / stroke width to the selection; stickies keep their own look. */
 export function applyStyle(elements, ids, style) {
   const selected = new Set(ids);
@@ -160,7 +157,10 @@ export function applyStyle(elements, ids, style) {
   const result = elements.map((el) => {
     if (!selected.has(el.id) || el.type === "sticky") return el;
     const next = { ...el };
-    if (style.strokeColor !== undefined && el.strokeColor !== style.strokeColor) {
+    if (
+      style.strokeColor !== undefined &&
+      el.strokeColor !== style.strokeColor
+    ) {
       next.strokeColor = style.strokeColor;
       changed = true;
     }
